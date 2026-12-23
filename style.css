@@ -1,0 +1,870 @@
+:root {
+  --bg-obsidian: #000000;
+  --bg-deep: #000000;
+  --ink-primary: #f8fafc;
+  --ink-secondary: rgba(226, 232, 240, 0.78);
+  --cyan-accent: #7dd3fc;
+  --champagne-accent: #e5c99b;
+  --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --mx: 50%;
+  --my: 50%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hidden inline SVG filter defs container */
+.svg-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 0.55);
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* ============================================================
+   AMBIENT TOPOGRAPHIC ELEVATION BACKGROUND (z-index: 0)
+   ============================================================ */
+#ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #000000;
+}
+
+#topo-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#topo-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+/* ============================================================
+   APPLE LIQUID GLASS MATERIAL SYSTEM
+   Uses :where() so Tailwind/explicit positioning classes win
+   ============================================================ */
+:where(.liquid-glass, .liquid-glass-pill, .liquid-glass-strong, .liquid-glass-primary) {
+  position: relative;
+}
+
+.liquid-glass,
+.liquid-glass-pill,
+.liquid-glass-strong,
+.liquid-glass-primary {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 20px 50px rgba(0, 0, 0, 0.56);
+  transition: transform 240ms var(--ease-optical), box-shadow 260ms var(--ease-optical), background 260ms ease;
+}
+
+.liquid-glass { border-radius: 1.5rem; }
+
+.liquid-glass-pill {
+  border-radius: 9999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.liquid-glass-strong {
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.09) 100%);
+  backdrop-filter: blur(34px) saturate(200%) brightness(1.08);
+  -webkit-backdrop-filter: blur(34px) saturate(200%) brightness(1.08);
+}
+
+.liquid-glass-primary {
+  border-radius: 9999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.86) 55%, rgba(125, 211, 252, 0.80) 100%);
+  color: #000000;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(2, 132, 199, 0.25),
+    0 14px 36px rgba(56, 189, 248, 0.24);
+}
+
+.liquid-glass-primary:hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(2, 132, 199, 0.35),
+    0 18px 42px rgba(56, 189, 248, 0.34);
+}
+
+/* Specular gradient bevel border */
+.liquid-glass::before,
+.liquid-glass-pill::before,
+.liquid-glass-strong::before,
+.liquid-glass-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(125, 211, 252, 0.24) 36%, rgba(229, 201, 155, 0.18) 68%, rgba(255, 255, 255, 0.06) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Cursor-reactive glare */
+.liquid-glass::after,
+.liquid-glass-pill::after,
+.liquid-glass-strong::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 32%, transparent 62%);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-optical);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.liquid-glass:hover::after,
+.liquid-glass-pill:hover::after,
+.liquid-glass-strong:hover::after {
+  opacity: 1;
+}
+
+:where(.liquid-glass > *, .liquid-glass-pill > *, .liquid-glass-strong > *, .liquid-glass-primary > *) {
+  position: relative;
+  z-index: 1;
+}
+
+.tactile { transition: transform 150ms var(--ease-optical), opacity 150ms ease; }
+.tactile:active { transform: scale(0.97); }
+
+.text-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   COLLAPSIBLE DYNAMIC-ISLAND LIQUID GLASS NAV CAPSULE
+   ============================================================ */
+#nav-header {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 94vw;
+  max-width: 64rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+#nav-capsule {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  overflow: hidden;
+  transition:
+    width 420ms var(--ease-optical),
+    height 320ms var(--ease-optical),
+    padding 360ms var(--ease-optical),
+    gap 320ms var(--ease-optical),
+    box-shadow 260ms var(--ease-optical);
+}
+
+#nav-capsule[data-open="true"] {
+  width: min(260px, 92vw);
+  height: 54px;
+  padding: 6px 8px 6px 10px;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  #nav-capsule[data-open="true"] {
+    width: 100%;
+    height: 56px;
+    padding: 6px 8px 6px 12px;
+    gap: 0.75rem;
+  }
+}
+
+.nav-lens-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(125, 211, 252, 0.06), rgba(229, 201, 155, 0.06));
+  filter: url(#liquid-glass-lens);
+  opacity: 0.55;
+}
+
+#nav-brand-wrap {
+  display: flex;
+  align-items: center;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  flex-shrink: 0;
+  transition: max-width 360ms var(--ease-optical), opacity 220ms ease;
+}
+
+#nav-capsule[data-open="true"] #nav-brand-wrap {
+  max-width: 150px;
+  opacity: 1;
+  pointer-events: auto;
+  transition: max-width 420ms var(--ease-optical), opacity 260ms ease 100ms;
+}
+
+#nav-center-wrap {
+  display: none;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: max-width 360ms var(--ease-optical), opacity 180ms ease;
+}
+
+@media (min-width: 1024px) {
+  #nav-center-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #nav-capsule[data-open="true"] #nav-center-wrap {
+    max-width: 720px;
+    opacity: 1;
+    pointer-events: auto;
+    transition: max-width 420ms var(--ease-optical), opacity 260ms ease 120ms;
+  }
+}
+
+.nav-item {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#nav-active-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 1px 0.75px rgba(255, 255, 255, 0.52), 0 4px 16px rgba(0, 0, 0, 0.32);
+  transition: transform 320ms var(--ease-optical), width 320ms var(--ease-optical);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#nav-progress-line {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 1px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0%, #7dd3fc 50%, #e5c99b 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+#nav-capsule[data-open="true"] #nav-progress-line {
+  opacity: 0.9;
+}
+
+/* Morphing 3-line-to-X toggle button */
+#nav-toggle-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.nav-toggle-icon .bar {
+  transform-box: view-box;
+  transition: transform 280ms var(--ease-optical), opacity 180ms ease, stroke-dasharray 280ms var(--ease-optical);
+}
+
+.nav-toggle-icon .bar-1 { transform-origin: 12px 7.5px; }
+.nav-toggle-icon .bar-2 { transform-origin: 12px 12px; }
+.nav-toggle-icon .bar-3 {
+  transform-origin: 12px 16.5px;
+  stroke-dasharray: 9 14;
+}
+
+#nav-capsule[data-open="true"] .nav-toggle-icon .bar-1 {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+#nav-capsule[data-open="true"] .nav-toggle-icon .bar-2 {
+  opacity: 0;
+  transform: scaleX(0.3);
+}
+
+#nav-capsule[data-open="true"] .nav-toggle-icon .bar-3 {
+  stroke-dasharray: 14 14;
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* Floating right-aligned mobile/tablet dropdown */
+#mobile-nav-menu {
+  margin-top: 0.625rem;
+  width: min(260px, 92vw);
+  transform-origin: top right;
+  transform: translateY(-8px) scale(0.96);
+  opacity: 0;
+  transition: transform 240ms var(--ease-optical), opacity 200ms ease;
+}
+
+#mobile-nav-menu.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  #mobile-nav-menu { display: none; }
+}
+
+/* ============================================================
+   HERO CHAPTERS (ACT 1)
+   ============================================================ */
+.hero-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5.5rem 6vw 3rem 6vw;
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+}
+
+.hero-chapter.is-active { pointer-events: auto; }
+
+/* ============================================================
+   PINNED HORIZONTAL SCROLL TRACK (ACT 2)
+   ============================================================ */
+.horizontal-wrapper { width: 100%; overflow: hidden; position: relative; z-index: 10; }
+.horizontal-track { display: flex; width: 600vw; will-change: transform; }
+
+.h-panel {
+  width: 100vw;
+  min-height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4.75rem, 9vh, 6rem) 5vw clamp(2.5rem, 5vh, 4rem) 5vw;
+  position: relative;
+}
+
+@media (max-width: 1023px), (max-height: 679px) {
+  .horizontal-track { flex-direction: column; width: 100% !important; transform: none !important; }
+  .h-panel { width: 100%; min-height: auto; padding: 4.5rem 1.25rem; }
+}
+
+/* ============================================================
+   PANEL 01: PROFILE + 3D LIQUID GLASS FLIP PORTRAIT
+   Strict 3-layer transform separation:
+   1. .h-reveal            -> Scroll entrance reveal
+   2. .portrait-tilt-layer -> Cursor parallax hover tilt
+   3. .portrait-flipper    -> 180deg Y-axis flip rotation
+   NEVER put overflow:hidden or filter/opacity<1 on preserve-3d layers.
+   ============================================================ */
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.portrait-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.portrait-flip-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+}
+
+/* Dynamic floating floor shadow directly beneath the card */
+.portrait-floor-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -14px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(125, 211, 252, 0.24) 0%, rgba(0, 0, 0, 0.65) 58%, transparent 78%);
+  filter: blur(8px);
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  z-index: 0;
+}
+
+.portrait-tilt-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 1;
+}
+
+.portrait-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.75rem;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  will-change: transform;
+  transition: transform 680ms var(--ease-optical);
+}
+
+/* Subtle tactile focus ring around the 3D card */
+.portrait-flipper:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 6px;
+  border-radius: 1.9rem;
+}
+
+/* Individual front/back optical glass slabs */
+.flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: flat;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.56),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.14),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 26px 60px rgba(0, 0, 0, 0.68);
+  transition: box-shadow 300ms var(--ease-optical);
+}
+
+.portrait-flipper:hover .flip-face {
+  box-shadow:
+    inset 0 1px 1.25px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 1.5px rgba(125, 211, 252, 0.24),
+    0 30px 68px rgba(125, 211, 252, 0.14),
+    0 20px 48px rgba(0, 0, 0, 0.68);
+}
+
+.flip-face-front {
+  transform: rotateY(0deg) translateZ(1px);
+  background: linear-gradient(160deg, #10141c 0%, #05070a 100%);
+}
+
+.flip-face-back {
+  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(160deg, #0b1118 0%, #040608 100%);
+}
+
+/* Drag-over glow highlight when dropping an image onto the portrait */
+.portrait-flip-stage.is-dragover .flip-face {
+  box-shadow:
+    0 0 0 2px #7dd3fc,
+    0 0 36px rgba(125, 211, 252, 0.35),
+    0 24px 56px rgba(0, 0, 0, 0.7);
+}
+
+/* Portrait photography framing tuned per shot */
+.flip-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-optical), transform 520ms var(--ease-optical);
+  pointer-events: none;
+}
+
+.flip-photo.is-loaded {
+  opacity: 1;
+}
+
+/* Formal studio portrait: keep hair & tie cleanly framed */
+.flip-photo-formal {
+  object-position: 50% 16%;
+  background: #ffffff;
+}
+
+/* Hoodie photo: offset down past blank ceiling wall so face centers nicely */
+.flip-photo-hoodie {
+  object-position: 50% 66%;
+  transform: scale(1.04);
+  background: #d8d9d4;
+}
+
+.portrait-flipper:hover .flip-photo-formal.is-loaded {
+  transform: scale(1.028);
+}
+
+.portrait-flipper:hover .flip-photo-hoodie.is-loaded {
+  transform: scale(1.07);
+}
+
+/* Soft dark-edge studio vignette to blend white-background shots into obsidian glass */
+.flip-photo-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 56%, rgba(0, 0, 0, 0.34) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, transparent 22%, transparent 72%, rgba(0, 0, 0, 0.56) 100%);
+}
+
+/* Animated optical specular sheen sweeping across the face mid-flip */
+.flip-sheen {
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 85%;
+  height: 140%;
+  pointer-events: none;
+  z-index: 3;
+  transform: skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 35%,
+    rgba(224, 242, 254, 0.42) 50%,
+    rgba(229, 201, 155, 0.18) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Fallback styled portrait card (shown only if local JPG isn't present beside the HTML) */
+.flip-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(125, 211, 252, 0.14), transparent 62%),
+    linear-gradient(160deg, rgba(16, 22, 32, 0.96) 0%, rgba(4, 6, 10, 0.98) 100%);
+}
+
+.flip-fallback-hoodie {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(229, 201, 155, 0.14), transparent 62%),
+    linear-gradient(160deg, rgba(14, 18, 26, 0.96) 0%, rgba(4, 6, 10, 0.98) 100%);
+}
+
+.flip-fallback.hidden {
+  display: none;
+}
+
+/* Reduced motion: clean crossfade instead of 3D flip rotation */
+.portrait-flipper.is-reduced-flip {
+  transition: none !important;
+  transform: none !important;
+}
+.portrait-flipper.is-reduced-flip .flip-face-back {
+  transform: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.portrait-flipper.is-reduced-flip .flip-face-front {
+  transform: none;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+.portrait-flipper.is-reduced-flip[data-side="back"] .flip-face-back {
+  opacity: 1;
+  pointer-events: auto;
+}
+.portrait-flipper.is-reduced-flip[data-side="back"] .flip-face-front {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.profile-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  min-width: 0;
+  width: 100%;
+}
+
+.profile-heading { width: 100%; min-width: 0; }
+.objective-card { width: 100%; display: block; padding: 26px 30px; box-sizing: border-box; }
+
+@media (max-width: 1023px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .portrait-col { max-width: 310px; }
+}
+
+/* Panel 06: Featured Work (3 + 2 Bento Grid) */
+.work-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.work-header { width: 100%; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 22px 24px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.work-card > * { position: relative; z-index: 1; }
+
+.work-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow: inset 0 1px 0.75px rgba(255, 255, 255, 0.62), 0 24px 56px rgba(255, 255, 255, 0.10);
+}
+
+.work-span-2 { grid-column: span 2; min-height: 184px; }
+.work-span-3 { grid-column: span 3; min-height: 164px; }
+
+.launch-arrow { display: inline-block; transition: transform 240ms var(--ease-optical); }
+.work-card:hover .launch-arrow { transform: translate(3px, -3px); }
+
+@media (max-width: 1023px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-span-2, .work-span-3 { grid-column: span 1; min-height: 170px; }
+  .work-card-last { grid-column: span 2; }
+}
+
+@media (max-width: 640px) {
+  .work-grid { grid-template-columns: 1fr; }
+  .work-span-2, .work-span-3, .work-card-last { grid-column: span 1; min-height: auto; }
+}
+
+.skill-fill { transform-origin: left center; will-change: transform; }
+.skill-fill-teal-sky { background: linear-gradient(90deg, #14b8a6, #38bdf8); }
+
+/* ============================================================
+   COLLAPSIBLE FOOTER CONTACT PILLS (Expand on hover / focus)
+   ============================================================ */
+.contact-expand-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 14px;
+  gap: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 9999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    padding 340ms var(--ease-optical),
+    gap 300ms var(--ease-optical),
+    transform 220ms var(--ease-optical),
+    box-shadow 260ms var(--ease-optical),
+    background 260ms ease;
+}
+
+.contact-expand-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: clamp(0.75rem, 2.8vw, 0.875rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transform: translateX(-6px);
+  transition:
+    max-width 360ms var(--ease-optical),
+    opacity 180ms ease,
+    transform 300ms var(--ease-optical);
+}
+
+.contact-expand-pill:hover,
+.contact-expand-pill:focus-visible,
+.contact-expand-pill.is-expanded {
+  padding: 0 20px 0 15px;
+  gap: 10px;
+}
+
+.contact-expand-pill:hover .contact-expand-label,
+.contact-expand-pill:focus-visible .contact-expand-label,
+.contact-expand-pill.is-expanded .contact-expand-label {
+  max-width: min(320px, 78vw);
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    max-width 420ms var(--ease-optical),
+    opacity 260ms ease 90ms,
+    transform 360ms var(--ease-optical);
+}
+
+.contact-copy-tag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(125, 211, 252, 0.14);
+  color: #7dd3fc;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.contact-expand-pill.is-copied .contact-copy-tag {
+  background: rgba(110, 231, 183, 0.2);
+  color: #6ee7b7;
+}
+
+#toast-root {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizontal-track { flex-direction: column; width: 100% !important; transform: none !important; }
+  .h-panel { width: 100%; min-height: auto; padding: 4.5rem 5vw; }
+  #hero { height: auto !important; min-height: 100vh; }
+  .hero-chapter {
+    position: relative;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    padding: 5.5rem 5vw 2.5rem 5vw;
+  }
+  *, *::before, *::after { transition-duration: 140ms !important; }
+}

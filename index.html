@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RANDOLF RESUME</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Theme Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Smooth Scroll & Motion Libraries: Lenis + GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <!-- Optical Liquid Glass displacement filter -->
+  <svg width="0" height="0" class="svg-filter-defs" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-lens" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.04" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Deep black live topographic elevation contour background -->
+  <div id="ambient-stage" aria-hidden="true">
+    <canvas id="topo-canvas"></canvas>
+    <div id="topo-vignette"></div>
+  </div>
+
+  <!-- Collapsible Dynamic-Island Liquid Glass Navigation Capsule -->
+  <header id="nav-header">
+    <nav id="nav-capsule" class="liquid-glass-pill" data-open="false" aria-label="Primary Navigation">
+      <div class="nav-lens-sheen" aria-hidden="true"></div>
+
+      <!-- Brand: Spider-Man Mask Line-Art SVG + REIN only -->
+      <div id="nav-brand-wrap">
+        <a href="#hero" class="jump-link tactile flex items-center gap-2.5 pr-1 shrink-0" data-jump="#hero" aria-label="Rein Home">
+          <div class="liquid-glass !rounded-xl w-9 h-9 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-inkPrimary" viewBox="0 0 120 144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- Outer mask silhouette -->
+              <path d="M60 6C82 6 102 22 108 52C113 78 103 106 87 123C76 134 67 139 60 139C53 139 44 134 33 123C17 106 7 78 12 52C18 22 38 6 60 6Z" stroke-width="4.2" />
+              <!-- Vertical center web line -->
+              <path d="M60 6V139" stroke-width="2.6" />
+              <!-- Radiating upper & lower spokes -->
+              <path d="M60 80L35 15M60 80L85 15" stroke-width="2.4" />
+              <path d="M60 80L15 39M60 80L105 39" stroke-width="2.4" />
+              <path d="M60 80L14 96M60 80L106 96" stroke-width="2.4" />
+              <path d="M60 80L34 123M60 80L86 123" stroke-width="2.4" />
+              <path d="M60 80L48 136M60 80L72 136" stroke-width="2.2" />
+              <!-- Concentric web arcs (forehead) -->
+              <path d="M35 19Q48 31 60 24Q72 31 85 19" stroke-width="2.2" />
+              <path d="M22 34Q40 46 60 39Q80 46 98 34" stroke-width="2.2" />
+              <path d="M34 52Q47 59 60 53Q73 59 86 52" stroke-width="2.1" />
+              <!-- Concentric web arcs (chin) -->
+              <path d="M44 96Q52 93 60 97Q68 93 76 96" stroke-width="2.1" />
+              <path d="M30 112Q45 107 60 113Q75 107 90 112" stroke-width="2.2" />
+              <path d="M39 127Q50 123 60 129Q70 123 81 127" stroke-width="2.1" />
+              <!-- Iconic expressive almond eyes with dark lenses and crisp white rims -->
+              <path d="M55 82C45 64 25 49 17 44C14 66 22 89 39 92C48 93 53 88 55 82Z" fill="#000000" stroke-width="4.4" />
+              <path d="M51 80C43 66 28 54 22 50C20 66 26 84 40 86C46 87 49 84 51 80Z" fill="#000000" stroke-width="1.8" />
+              <path d="M65 82C75 64 95 49 103 44C106 66 98 89 81 92C72 93 67 88 65 82Z" fill="#000000" stroke-width="4.4" />
+              <path d="M69 80C77 66 92 54 98 50C100 66 94 84 80 86C74 87 71 84 69 80Z" fill="#000000" stroke-width="1.8" />
+            </svg>
+          </div>
+          <span class="font-bold tracking-[0.22em] text-xs text-inkPrimary leading-none">REIN</span>
+        </a>
+      </div>
+
+      <!-- Desktop inline navigation pill -->
+      <div id="nav-center-wrap">
+        <div id="nav-track" class="relative flex items-center p-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+          <div id="nav-active-thumb" aria-hidden="true"></div>
+          <button type="button" data-jump="#panel-profile" class="nav-item jump-link relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium text-inkPrimary transition-colors">Profile</button>
+          <button type="button" data-jump="#panel-education" class="nav-item jump-link relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium text-inkSecondary hover:text-inkPrimary transition-colors">Education</button>
+          <button type="button" data-jump="#panel-experience" class="nav-item jump-link relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium text-inkSecondary hover:text-inkPrimary transition-colors">Experience</button>
+          <button type="button" data-jump="#panel-techstack" class="nav-item jump-link relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium text-inkSecondary hover:text-inkPrimary transition-colors">Tech Stack</button>
+          <button type="button" data-jump="#panel-seminars" class="nav-item jump-link relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium text-inkSecondary hover:text-inkPrimary transition-colors">Growth</button>
+          <button type="button" data-jump="#panel-work" class="nav-item jump-link relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium text-inkSecondary hover:text-inkPrimary transition-colors">Work</button>
+          <button type="button" data-jump="#certificates" class="nav-item jump-link relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium text-inkSecondary hover:text-inkPrimary transition-colors">Certificates</button>
+        </div>
+      </div>
+
+      <!-- Morphing 3-line-to-X toggle button -->
+      <button id="nav-toggle-btn" type="button" class="liquid-glass-pill tactile flex items-center justify-center text-inkPrimary" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-capsule mobile-nav-menu">
+        <svg class="nav-toggle-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line class="bar bar-1" x1="5" y1="7.5" x2="19" y2="7.5" />
+          <line class="bar bar-2" x1="5" y1="12" x2="19" y2="12" />
+          <line class="bar bar-3" x1="5" y1="16.5" x2="19" y2="16.5" />
+        </svg>
+      </button>
+
+      <div id="nav-progress-line" aria-hidden="true"></div>
+    </nav>
+
+    <!-- Mobile / Tablet Floating Dropdown Menu -->
+    <div id="mobile-nav-menu" class="liquid-glass-strong pointer-events-none p-3 flex flex-col gap-1" aria-label="Mobile Navigation" aria-hidden="true">
+      <button type="button" data-jump="#panel-profile" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Profile</button>
+      <button type="button" data-jump="#panel-education" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Education</button>
+      <button type="button" data-jump="#panel-experience" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Experience</button>
+      <button type="button" data-jump="#panel-techstack" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Tech Stack</button>
+      <button type="button" data-jump="#panel-seminars" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Growth</button>
+      <button type="button" data-jump="#panel-work" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Work</button>
+      <button type="button" data-jump="#certificates" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Certificates</button>
+      <button type="button" data-jump="#contact" class="jump-link tactile text-left px-4 py-2.5 rounded-2xl text-sm font-medium text-inkPrimary hover:bg-white/[0.08]">Contact</button>
+      <a href="https://github.com/MinotaurDestroyer" target="_blank" rel="noopener noreferrer" class="tactile text-left px-4 py-2.5 mt-1 rounded-2xl text-sm font-medium text-cyanGlow bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-between">
+        <span>GitHub</span><span class="font-mono text-[10px]">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ============================================================
+         ACT 1 — SCROLL-DRIVEN HERO SEQUENCE (Over Topographic Field)
+         ============================================================ -->
+    <section id="hero" class="relative w-full h-screen overflow-hidden" aria-label="Scroll-Driven Hero Sequence">
+      <div id="hero-ch-0" class="hero-chapter is-active z-10">
+        <h1 class="text-metallic font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.8rem,8.4vw,7.2rem)] max-w-5xl">
+          CURIOSITY, <span class="font-serif italic font-normal text-cyanGlow text-[1.12em]">starts it.</span>
+        </h1>
+      </div>
+
+      <div id="hero-ch-1" class="hero-chapter z-10 opacity-0">
+        <h2 class="text-metallic font-bold tracking-[-0.035em] leading-[0.98] text-[clamp(2.5rem,7.4vw,6.2rem)] max-w-4xl">
+          ALWAYS, <span class="font-serif italic font-normal text-champagne text-[1.12em]">still learning.</span>
+        </h2>
+      </div>
+
+      <div id="hero-ch-2" class="hero-chapter z-10 opacity-0">
+        <h2 class="text-metallic font-bold tracking-[-0.035em] leading-[0.98] text-[clamp(2.5rem,7.4vw,6.2rem)] max-w-4xl">
+          READY, <span class="font-serif italic font-normal text-cyanGlow text-[1.12em]">for what’s next.</span>
+        </h2>
+      </div>
+
+      <div id="hero-ch-3" class="hero-chapter z-10 opacity-0">
+        <h2 class="text-metallic font-bold tracking-[-0.035em] leading-[0.98] text-[clamp(2.5rem,7.4vw,6.2rem)] max-w-4xl">
+          EXPLORE <span class="font-serif italic font-normal text-champagne text-[1.12em]">my work.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT 2 — PINNED HORIZONTAL SCROLL TRACK (Panels 01 -> 06)
+         ============================================================ -->
+    <section id="journey" class="horizontal-wrapper" aria-label="Interactive Horizontal Resume Track">
+      <div id="horizontal-track" class="horizontal-track">
+
+        <!-- ========================================================
+             PANEL 01 / PROFILE
+             Interactive 3D Flip Portrait: Formal (default) <-> Hoodie
+             ======================================================== -->
+        <article id="panel-profile" class="h-panel">
+          <div class="profile-grid">
+            <!-- Left Column: Interactive 3D Liquid Glass Flip Card -->
+            <div class="h-reveal portrait-col">
+              <div id="portrait-flip-stage" class="portrait-flip-stage">
+                <!-- Dynamic floor shadow compressed at 90deg edge-on -->
+                <div id="portrait-shadow" class="portrait-floor-shadow" aria-hidden="true"></div>
+
+                <!-- Pointer-driven hover tilt wrapper -->
+                <div id="portrait-tilt-layer" class="portrait-tilt-layer">
+                  <!-- Interactive 180deg Y-axis 3D flipper -->
+                  <div
+                    id="portrait-flipper"
+                    class="portrait-flipper"
+                    role="button"
+                    tabindex="0"
+                    data-side="front"
+                    aria-pressed="false"
+                    aria-label="Portrait of Randolf Atutubo in formal attire. Click or press Enter to flip to hoodie photo."
+                  >
+                    <!-- FRONT FACE: Formal Attire (Default) -->
+                    <div class="flip-face flip-face-front liquid-glass-strong">
+                      <img
+                        id="portrait-img-formal"
+                        src="RYZZAMAE PIC.jpg"
+                        alt="Randolf Atutubo wearing formal suit and tie"
+                        class="flip-photo flip-photo-formal"
+                        decoding="async"
+                        draggable="false"
+                      />
+                      <div class="flip-photo-scrim" aria-hidden="true"></div>
+                      <div class="flip-sheen" aria-hidden="true"></div>
+
+                      <!-- Styled fallback shown only if RYZZAMAE PIC.jpg isn't found in the current directory -->
+                      <div id="portrait-fallback-formal" class="flip-fallback hidden" aria-hidden="true">
+                        <div class="liquid-glass-pill w-24 h-24 flex items-center justify-center mb-5">
+                          <svg class="w-14 h-14 text-inkPrimary" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="21" r="9.5" stroke="#e5c99b" stroke-width="1.8" />
+                            <path d="M13 54C16 42.5 23 37 32 37C41 37 48 42.5 51 54" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="M27.5 37.5L32 45L36.5 37.5" stroke="#e5c99b" stroke-width="1.6" stroke-linejoin="round" />
+                            <path d="M32 45L30.2 52.5L32 54.5L33.8 52.5L32 45Z" fill="#e5c99b" fill-opacity="0.85" />
+                          </svg>
+                        </div>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">FORMAL ATTIRE</p>
+                        <p class="text-[11px] text-inkSecondary mt-2 max-w-[210px] leading-relaxed">
+                          Keep <span class="font-mono text-inkPrimary/90 break-all">RYZZAMAE PIC.jpg</span> next to this HTML file, or drag & drop a photo onto this card.
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- BACK FACE: Hoodie -->
+                    <div class="flip-face flip-face-back liquid-glass-strong">
+                      <img
+                        id="portrait-img-hoodie"
+                        src="957141135_1273148935223759_5302326679200107840_n.jpg"
+                        alt="Randolf Atutubo wearing a black hoodie"
+                        class="flip-photo flip-photo-hoodie"
+                        decoding="async"
+                        draggable="false"
+                      />
+                      <div class="flip-photo-scrim" aria-hidden="true"></div>
+                      <div class="flip-sheen" aria-hidden="true"></div>
+
+                      <!-- Styled fallback shown only if hoodie JPG isn't found in the current directory -->
+                      <div id="portrait-fallback-hoodie" class="flip-fallback flip-fallback-hoodie hidden" aria-hidden="true">
+                        <div class="liquid-glass-pill w-24 h-24 flex items-center justify-center mb-5">
+                          <svg class="w-14 h-14 text-inkPrimary" viewBox="0 0 64 64" fill="none">
+                            <path d="M18 33C16.5 21 22.5 11.5 32 11.5C41.5 11.5 47.5 21 46 33" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" />
+                            <circle cx="32" cy="24.5" r="8" stroke="currentColor" stroke-width="1.8" />
+                            <path d="M13 54C16 42.5 23 36.5 32 36.5C41 36.5 48 42.5 51 54" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="M27.5 37.5L26.5 47M36.5 37.5L37.5 47" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" />
+                          </svg>
+                        </div>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-cyanGlow font-semibold">CASUAL · HOODIE</p>
+                        <p class="text-[11px] text-inkSecondary mt-2 max-w-[220px] leading-relaxed">
+                          Keep the hoodie image next to this HTML file, or drag & drop a photo onto this card.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Strictly Stacked Vertically -->
+            <div class="profile-right h-reveal">
+              <div class="profile-heading">
+                <h2 class="text-metallic font-bold tracking-[-0.035em] text-4xl sm:text-5xl lg:text-6xl leading-[1.02]">
+                  Randolf Atutubo
+                </h2>
+              </div>
+
+              <div class="objective-card liquid-glass">
+                <p class="text-sm sm:text-[15.5px] text-inkSecondary leading-relaxed m-0">
+                  A highly motivated and dedicated individual with a strong passion for learning and personal growth. Eager to apply knowledge in a real-world work environment, enhance critical thinking and communication skills, and gain valuable hands-on experience. Committed to developing professional competencies that will contribute to both personal success and the success of the organization.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             PANEL 02 / EDUCATION
+             ======================================================== -->
+        <article id="panel-education" class="h-panel">
+          <div class="max-w-[1220px] mx-auto w-full">
+            <div class="h-reveal mb-8">
+              <h2 class="text-metallic font-bold tracking-[-0.035em] text-4xl sm:text-5xl lg:text-6xl leading-[1.0]">
+                Foundations of <span class="font-serif italic font-normal text-champagne text-[1.12em]">engineering.</span>
+              </h2>
+            </div>
+
+            <div class="space-y-4">
+              <div class="liquid-glass-strong p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start h-reveal">
+                <div class="md:col-span-3 font-mono text-sm text-cyanGlow tabular-nums pt-1">2024 – 2028</div>
+                <div class="md:col-span-9">
+                  <h3 class="text-xl sm:text-2xl font-bold text-inkPrimary tracking-tight">Polytechnic University of the Philippines – Parañaque City Campus</h3>
+                  <p class="font-serif italic text-xl sm:text-2xl text-champagne mt-1">Bachelor of Science in Computer Engineering</p>
+                </div>
+              </div>
+
+              <div class="liquid-glass p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start h-reveal">
+                <div class="md:col-span-3 font-mono text-sm text-champagne tabular-nums pt-1">2022 – 2024</div>
+                <div class="md:col-span-9">
+                  <h3 class="text-xl sm:text-2xl font-bold text-inkPrimary tracking-tight">Holy Rosary Academy of Las Piñas</h3>
+                  <p class="font-serif italic text-xl sm:text-2xl text-cyanGlow mt-1">Technical-Vocational Livelihood – Information and Communication Technology (TVL-ICT)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 h-reveal">
+              <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-champagne mb-4">ACADEMIC HONORS</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="liquid-glass px-5 py-4 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-inkPrimary">Grade 11</span>
+                  <span class="font-mono text-[11px] text-champagne">With Honors</span>
+                </div>
+                <div class="liquid-glass px-5 py-4 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-inkPrimary">Grade 12</span>
+                  <span class="font-mono text-[11px] text-champagne">With Honors</span>
+                </div>
+                <div class="liquid-glass px-5 py-4 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-inkPrimary">Pre-School</span>
+                  <span class="font-mono text-[11px] text-champagne">With Honors</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             PANEL 03 / EXPERIENCE & CRAFT
+             ======================================================== -->
+        <article id="panel-experience" class="h-panel">
+          <div class="max-w-[1220px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-7 space-y-5 h-reveal">
+              <div>
+                <h2 class="text-metallic font-bold tracking-[-0.035em] text-4xl sm:text-5xl leading-[1.0]">
+                  Hands-on <span class="font-serif italic font-normal text-champagne text-[1.12em]">operations.</span>
+                </h2>
+              </div>
+
+              <div class="liquid-glass-strong p-6 sm:p-8 space-y-5">
+                <div class="pb-4 border-b border-white/10">
+                  <h3 class="text-lg sm:text-xl font-bold text-inkPrimary">Macrologic Diversified Technologies, Inc. (MDTI)</h3>
+                  <p class="text-xs sm:text-sm text-cyanGlow mt-1">OJT Intern · Cloud & MIaaS Cloud Department (Junior SOC Analyst)</p>
+                </div>
+
+                <ul class="space-y-3.5 text-sm text-inkSecondary leading-relaxed list-disc pl-5">
+                  <li>
+                    Datacenter monitoring covering <strong class="text-champagne font-semibold">UPS, MMR, Telco, and PACU</strong> facilities (temperature, humidity, kVA, V, kW).
+                  </li>
+                  <li>
+                    Triaging <strong class="text-cyanGlow font-semibold">Stellar Cyber Open XDR</strong> alerts, inspecting <strong class="text-inkPrimary font-semibold">Sophos</strong> firewall & endpoint telemetry, cross-referencing AbuseIPDB, writing SIEM suppression filters, and blocking scanners across tenant environments.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6 h-reveal">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-champagne mb-3.5">CORE RESUME SKILLS</p>
+                <div class="space-y-3">
+                  <div class="liquid-glass !rounded-2xl p-3.5">
+                    <div class="flex justify-between text-xs font-semibold text-inkPrimary mb-2">
+                      <span>Technical Skills</span><span class="font-mono text-[10px] text-cyanGlow">01</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill h-full w-[92%] rounded-full bg-gradient-to-r from-[#38bdf8] to-[#7dd3fc]"></div>
+                    </div>
+                  </div>
+
+                  <div class="liquid-glass !rounded-2xl p-3.5">
+                    <div class="flex justify-between text-xs font-semibold text-inkPrimary mb-2">
+                      <span>Programming Skills</span><span class="font-mono text-[10px] text-cyanGlow">02</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill h-full w-[88%] rounded-full bg-gradient-to-r from-[#0284c7] to-[#7dd3fc]"></div>
+                    </div>
+                  </div>
+
+                  <div class="liquid-glass !rounded-2xl p-3.5">
+                    <div class="flex justify-between text-xs font-semibold text-inkPrimary mb-2">
+                      <span>Flexibility & Adaptability</span><span class="font-mono text-[10px] text-champagne">03</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill h-full w-[95%] rounded-full bg-gradient-to-r from-[#e5c99b] to-[#7dd3fc]"></div>
+                    </div>
+                  </div>
+
+                  <div class="liquid-glass !rounded-2xl p-3.5">
+                    <div class="flex justify-between text-xs font-semibold text-inkPrimary mb-2">
+                      <span>Computer Literate</span><span class="font-mono text-[10px] text-cyanGlow">04</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill h-full w-[94%] rounded-full bg-gradient-to-r from-[#38bdf8] to-[#dbeafe]"></div>
+                    </div>
+                  </div>
+
+                  <div class="liquid-glass !rounded-2xl p-3.5">
+                    <div class="flex justify-between text-xs font-semibold text-inkPrimary mb-2">
+                      <span>Willingness to Learn</span><span class="font-mono text-[10px] text-champagne">05</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill h-full w-[98%] rounded-full bg-gradient-to-r from-[#e5c99b] via-[#dbeafe] to-[#7dd3fc]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-inkSecondary mb-3">HOBBIES & INTERESTS</p>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="liquid-glass-pill px-4 py-2 text-xs font-medium text-inkPrimary">Sports</span>
+                  <span class="liquid-glass-pill px-4 py-2 text-xs font-medium text-cyanGlow">Coding</span>
+                  <span class="liquid-glass-pill px-4 py-2 text-xs font-medium text-champagne">Traveling</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             PANEL 04 / TECH STACK — Technical Proficiency
+             ======================================================== -->
+        <article id="panel-techstack" class="h-panel">
+          <div class="max-w-[1220px] mx-auto w-full">
+            <div class="h-reveal mb-8">
+              <h2 class="text-metallic font-bold tracking-[-0.035em] text-4xl sm:text-5xl lg:text-6xl leading-[1.0]">
+                Technical <span class="font-serif italic font-normal text-champagne text-[1.12em]">Proficiency.</span>
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+              <!-- Programming Languages -->
+              <div class="liquid-glass-strong p-6 sm:p-8 space-y-6 h-reveal">
+                <p class="font-mono text-[11px] uppercase tracking-[0.24em] text-champagne">PROGRAMMING LANGUAGES</p>
+
+                <div class="space-y-5">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">Java</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cyanGlow">DEVELOPING</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[54%] rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">PHP</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cyanGlow">DEVELOPING</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[49%] rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">Python</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cyanGlow">DEVELOPING</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[54%] rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">C++</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary">FOUNDATIONAL</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[40%] rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Web Development -->
+              <div class="liquid-glass-strong p-6 sm:p-8 space-y-6 h-reveal">
+                <p class="font-mono text-[11px] uppercase tracking-[0.24em] text-cyanGlow">WEB DEVELOPMENT</p>
+
+                <div class="space-y-5">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">HTML</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary">FOUNDATIONAL</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[44%] rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">CSS</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary">FOUNDATIONAL</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[39%] rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">JavaScript</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary">FOUNDATIONAL</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[39%] rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm sm:text-base font-semibold text-inkPrimary">React</span>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary">FOUNDATIONAL</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="skill-fill skill-fill-teal-sky h-full w-[35%] rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             PANEL 05 / GROWTH (Rebalanced 2x2 Grid)
+             ======================================================== -->
+        <article id="panel-seminars" class="h-panel">
+          <div class="max-w-[1120px] mx-auto w-full">
+            <div class="h-reveal mb-8">
+              <h2 class="text-metallic font-bold tracking-[-0.035em] text-4xl sm:text-5xl lg:text-6xl leading-[1.0]">
+                Continuous <span class="font-serif italic font-normal text-cyanGlow text-[1.12em]">learning.</span>
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 h-reveal">
+              <div class="liquid-glass-strong p-6 sm:p-8 flex flex-col justify-between min-h-[140px] hover:-translate-y-0.5 transition-transform">
+                <p class="font-mono text-[11px] text-cyanGlow uppercase tracking-[0.16em]">JAN 2025</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-inkPrimary leading-snug mt-3">Code, Connect, Create!</h3>
+              </div>
+
+              <div class="liquid-glass-strong p-6 sm:p-8 flex flex-col justify-between min-h-[140px] hover:-translate-y-0.5 transition-transform">
+                <p class="font-mono text-[11px] text-champagne uppercase tracking-[0.16em]">APR 2025</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-inkPrimary leading-snug mt-3">Unlocking the Future of Computer Engineering</h3>
+              </div>
+
+              <div class="liquid-glass-strong p-6 sm:p-8 flex flex-col justify-between min-h-[140px] hover:-translate-y-0.5 transition-transform">
+                <p class="font-mono text-[11px] text-cyanGlow uppercase tracking-[0.16em]">JAN 2026</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-inkPrimary leading-snug mt-3">ArduInnovation</h3>
+              </div>
+
+              <div class="liquid-glass-strong p-6 sm:p-8 flex flex-col justify-between min-h-[140px] hover:-translate-y-0.5 transition-transform">
+                <p class="font-mono text-[11px] text-champagne uppercase tracking-[0.16em]">JUN 2026</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-inkPrimary leading-snug mt-3">Research Methodologies for Future Computer Engineers</h3>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             PANEL 06 / FEATURED WORK (3 + 2 Bento Grid)
+             ======================================================== -->
+        <article id="panel-work" class="h-panel">
+          <div class="work-inner">
+            <div class="work-header h-reveal">
+              <h2 class="text-metallic font-bold tracking-[-0.035em] text-4xl sm:text-5xl lg:text-6xl leading-[1.0]">
+                Built to <span class="font-serif italic font-normal text-champagne text-[1.12em]">interact.</span>
+              </h2>
+            </div>
+
+            <div class="work-grid h-reveal">
+              <!-- Card 1 (Top-left, span-2) -->
+              <a class="work-card liquid-glass work-span-2" href="https://minotaurdestroyer.github.io/ETCHDIEL-TRAFFIC-LIGHT-SIMULATION/" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cyanGlow">DIGITAL LOGIC · HDL</span>
+                    <span class="liquid-glass-pill px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-inkPrimary shrink-0">LIVE <span class="launch-arrow">↗</span></span>
+                  </div>
+                  <h3 class="text-lg font-bold text-inkPrimary leading-snug">ETCHDIEL Traffic Light Simulation</h3>
+                  <p class="text-xs text-inkSecondary mt-2 leading-relaxed">
+                    555 timer, dual D flip-flop, CPLD/FPGA decoder, and Verilog testbenches deployed live on GitHub Pages.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-cyanGlow pt-3 border-t border-white/10">
+                  <span>Open live site</span>
+                  <span class="launch-arrow">↗</span>
+                </div>
+              </a>
+
+              <!-- Card 2 (Top-center, span-2) -->
+              <a class="work-card liquid-glass work-span-2" href="https://minotaurdestroyer.github.io/Smart-Pothole/" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">EMBEDDED HARDWARE</span>
+                    <span class="liquid-glass-pill px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-inkPrimary shrink-0">ESP32 <span class="launch-arrow">↗</span></span>
+                  </div>
+                  <h3 class="text-lg font-bold text-inkPrimary leading-snug">SMART Pothole Detection System</h3>
+                  <p class="text-xs text-inkSecondary mt-2 leading-relaxed">
+                    ESP32-WROOM-32 DevKit V1, MPU6050 IMU, HC-SR04 ultrasonic sensor, and SSD1306 OLED simulator workbench.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-champagne pt-3 border-t border-white/10">
+                  <span>Open live site</span>
+                  <span class="launch-arrow">↗</span>
+                </div>
+              </a>
+
+              <!-- Card 3 (Top-right, span-2) -->
+              <a class="work-card liquid-glass work-span-2" href="https://minotaurdestroyer.github.io/LUMEN/" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cyanGlow">GAME ENGINEERING</span>
+                    <span class="liquid-glass-pill px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-inkPrimary shrink-0">CANVAS <span class="launch-arrow">↗</span></span>
+                  </div>
+                  <h3 class="text-lg font-bold text-inkPrimary leading-snug">LUMEN — Aether & Ember</h3>
+                  <p class="text-xs text-inkSecondary mt-2 leading-relaxed">
+                    HTML5 Canvas game featuring 16 procedural moth bosses, WebAudio synthesis, and a 6-relic puzzle loop.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-cyanGlow pt-3 border-t border-white/10">
+                  <span>Open live site</span>
+                  <span class="launch-arrow">↗</span>
+                </div>
+              </a>
+
+              <!-- Card 4 (Bottom-left, span-3) -->
+              <a class="work-card liquid-glass work-span-3" href="https://minotaurdestroyer.github.io/Sell-a-Wood/" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">3D WEBGL</span>
+                    <span class="liquid-glass-pill px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-inkPrimary shrink-0">THREE.JS <span class="launch-arrow">↗</span></span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold text-inkPrimary leading-snug">Sell a Wood (3D)</h3>
+                  <p class="text-xs sm:text-sm text-inkSecondary mt-2 leading-relaxed">
+                    Three.js + Cannon.js physics tree-chopping browser game with custom GLSL wind-animated grass, day/night cycles, and mobile controls.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.06em] text-champagne pt-3 border-t border-white/10">
+                  <span class="truncate">minotaurdestroyer.github.io/Sell-a-Wood</span>
+                  <span class="launch-arrow shrink-0 ml-2">↗</span>
+                </div>
+              </a>
+
+              <!-- Card 5 (Bottom-right, span-3) -->
+              <a class="work-card liquid-glass work-span-3 work-card-last" href="https://minotaurdestroyer.github.io/Randolf-Resume/" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cyanGlow">INTERACTIVE RESUME</span>
+                    <span class="liquid-glass-pill px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-inkPrimary shrink-0">LIVE SITE <span class="launch-arrow">↗</span></span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold text-inkPrimary leading-snug">Randolf Atutubo — Resume</h3>
+                  <p class="text-xs sm:text-sm text-inkSecondary mt-2 leading-relaxed">
+                    Live deployed interactive web resume showcasing credentials, engineering simulations, and technical proficiency.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.06em] text-cyanGlow pt-3 border-t border-white/10">
+                  <span class="truncate">minotaurdestroyer.github.io/Randolf-Resume</span>
+                  <span class="launch-arrow shrink-0 ml-2">↗</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT 3 — VERTICAL DOWNWARD SECTION: CERTIFICATES & CREDENTIALS
+         ============================================================ -->
+    <section id="certificates" class="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.24em] text-champagne mb-2">CREDENTIALS · OJT 2026</p>
+            <h2 class="text-metallic font-bold tracking-[-0.035em] text-4xl sm:text-5xl lg:text-6xl leading-[1.0]">
+              Verified <span class="font-serif italic font-normal text-cyanGlow text-[1.12em]">by industry.</span>
+            </h2>
+          </div>
+
+          <button id="open-upload-btn" type="button" class="liquid-glass-primary tactile self-start sm:self-auto px-5 py-2.5 text-xs font-semibold shrink-0">
+            + Add Certificate
+          </button>
+        </div>
+
+        <input id="cert-replace-input" type="file" accept="image/*" class="hidden" aria-label="Replace certificate image" />
+
+        <div id="cert-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT 4 — VERTICAL FOOTER / CONTACT SECTION
+         ============================================================ -->
+    <footer id="contact" class="relative z-10 pt-20 pb-12 px-5 sm:px-8 border-t border-white/10">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="liquid-glass-strong p-10 sm:p-16">
+          <p class="font-mono text-[11px] uppercase tracking-[0.26em] text-champagne mb-4">READY TO CONTRIBUTE</p>
+          <h2 class="text-metallic font-bold tracking-[-0.035em] text-3xl sm:text-5xl lg:text-6xl leading-[1.04]">
+            Let’s build something <span class="font-serif italic font-normal text-cyanGlow text-[1.12em]">meaningful.</span>
+          </h2>
+
+          <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a
+              id="email-action-pill"
+              href="mailto:randolfatutubo2@gmail.com"
+              class="liquid-glass-primary tactile contact-expand-pill shrink-0"
+              aria-label="Send email to randolfatutubo2@gmail.com"
+              title="Click to email randolfatutubo2@gmail.com"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="1.5" />
+                <path d="M2.3 4.8L12 13.5L21.7 4.8" />
+                <path d="M2.3 19.2L9 10.8" />
+                <path d="M21.7 19.2L15 10.8" />
+              </svg>
+              <span class="contact-expand-label">randolfatutubo2@gmail.com</span>
+            </a>
+
+            <button
+              id="copy-phone-btn"
+              type="button"
+              data-phone="+63 994 4882 625"
+              class="liquid-glass-pill tactile contact-expand-pill text-inkPrimary shrink-0"
+              aria-label="Copy phone number +63 994 4882 625"
+              title="Click to copy +63 994 4882 625"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z" fill="currentColor" transform="translate(0.8 2.6) scale(0.82)" />
+                <path d="M11.8 9A3.2 3.2 0 0 1 15 12.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M11.8 5.8A6.4 6.4 0 0 1 18.2 12.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M11.8 2.6A9.6 9.6 0 0 1 21.4 12.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span class="contact-expand-label">
+                <span>+63 994 4882 625</span>
+                <span id="copy-phone-tag" class="contact-copy-tag">COPY</span>
+              </span>
+            </button>
+
+            <a href="https://github.com/MinotaurDestroyer" target="_blank" rel="noopener noreferrer" class="liquid-glass-pill tactile px-7 py-3.5 text-sm font-medium text-cyanGlow inline-flex items-center gap-2.5 !bg-cyanGlow/[0.08]">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>Explore Work on GitHub ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-inkSecondary tracking-[0.12em]">
+          <span>© 2026 Randolf Atutubo · Las Piñas City, Philippines</span>
+          <a href="https://github.com/MinotaurDestroyer" target="_blank" rel="noopener noreferrer" class="text-champagne hover:text-cyanGlow transition-colors">@MinotaurDestroyer</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal (100% / 150% / 200% Zoom with full 4-edge panning) -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 backdrop-blur-xl p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="liquid-glass-strong w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 id="lightbox-title" class="text-sm sm:text-base font-bold text-inkPrimary"></h3>
+          <p id="lightbox-meta" class="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-zoom="1" class="zoom-btn liquid-glass-pill tactile px-3 py-1 font-mono text-[10px] text-inkPrimary">100%</button>
+          <button type="button" data-zoom="1.5" class="zoom-btn liquid-glass-pill tactile px-3 py-1 font-mono text-[10px] text-inkSecondary">150%</button>
+          <button type="button" data-zoom="2" class="zoom-btn liquid-glass-pill tactile px-3 py-1 font-mono text-[10px] text-inkSecondary">200%</button>
+          <button id="lightbox-close-btn" type="button" class="liquid-glass-pill tactile w-9 h-9 flex items-center justify-center text-inkPrimary ml-1" aria-label="Close certificate preview">×</button>
+        </div>
+      </div>
+      <div id="lightbox-stage" class="flex-1 overflow-auto p-5 sm:p-8 flex min-h-[300px]">
+        <div id="lightbox-content" class="m-auto shrink-0 w-full max-w-3xl transition-[width,max-width] duration-200 rounded-2xl overflow-hidden shadow-2xl bg-white"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Certificate Upload Modal -->
+  <div id="upload-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/70 backdrop-blur-xl p-4" role="dialog" aria-modal="true" aria-labelledby="upload-title" aria-hidden="true">
+    <div class="liquid-glass-strong w-full max-w-lg p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 id="upload-title" class="text-lg font-bold text-inkPrimary">Add Certificate</h3>
+        <button id="close-upload-btn" type="button" class="liquid-glass-pill tactile w-9 h-9 flex items-center justify-center text-inkPrimary" aria-label="Close modal">×</button>
+      </div>
+      <form id="add-cert-form" class="space-y-4">
+        <div>
+          <label for="cert-title-input" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary mb-1.5">Certificate Title</label>
+          <input id="cert-title-input" type="text" required placeholder="e.g., Network Defense Essentials" class="w-full px-4 py-2.5 rounded-2xl bg-white/[0.06] border border-white/15 text-sm text-inkPrimary placeholder:text-white/35 focus:outline-none focus:border-cyanGlow" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="cert-issuer-input" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary mb-1.5">Issuer</label>
+            <input id="cert-issuer-input" type="text" placeholder="Stellar Cyber" class="w-full px-4 py-2.5 rounded-2xl bg-white/[0.06] border border-white/15 text-sm text-inkPrimary placeholder:text-white/35 focus:outline-none focus:border-cyanGlow" />
+          </div>
+          <div>
+            <label for="cert-date-input" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary mb-1.5">Issue Date</label>
+            <input id="cert-date-input" type="text" placeholder="Dec/2026" class="w-full px-4 py-2.5 rounded-2xl bg-white/[0.06] border border-white/15 text-sm text-inkPrimary placeholder:text-white/35 focus:outline-none focus:border-cyanGlow" />
+          </div>
+        </div>
+        <div>
+          <label for="cert-category-input" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary mb-1.5">Category</label>
+          <select id="cert-category-input" class="w-full px-4 py-2.5 rounded-2xl bg-[#071520] border border-white/15 text-sm text-inkPrimary focus:outline-none focus:border-cyanGlow">
+            <option value="Custom">Custom</option>
+            <option value="Security & SOC">Security & SOC</option>
+            <option value="Administration">Administration</option>
+          </select>
+        </div>
+        <div>
+          <label for="cert-file-input" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-inkSecondary mb-1.5">Image File (PNG / JPG)</label>
+          <input id="cert-file-input" type="file" accept="image/*" required class="w-full text-xs text-inkSecondary file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-cyanGlow/90 file:text-obsidian file:font-semibold file:cursor-pointer" />
+        </div>
+        <div class="flex justify-end gap-2.5 pt-3">
+          <button id="cancel-upload-btn" type="button" class="liquid-glass-pill tactile px-5 py-2.5 text-xs font-medium text-inkPrimary">Cancel</button>
+          <button type="submit" class="liquid-glass-primary tactile px-6 py-2.5 text-xs font-semibold">Save Certificate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" aria-live="polite"></div>
+
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
